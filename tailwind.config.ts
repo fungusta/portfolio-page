@@ -55,12 +55,12 @@ const config: Config = {
           DEFAULT: "hsl(var(--muted))",
           foreground: "hsl(var(--muted-foreground))",
         },
-        // Sea-glass teal, kept for interaction only: focus, hover, the current page/tab,
+        // Periwinkle, kept for interaction only: focus, hover, the current page/tab,
         // the hero's main call to action and text selection. Text and icons use `deep`
-        // (4.99:1 on the surface); the light shade is for fills that carry no text.
+        // (5.06:1 on the surface); the light shade is for fills that carry no text.
         accent: {
-          DEFAULT: "#3FA39A",
-          deep: "#1E6F69",
+          DEFAULT: "#5B7CFA",
+          deep: "#3B55D9",
         },
         destructive: {
           DEFAULT: "hsl(var(--destructive))",
@@ -121,7 +121,7 @@ const config: Config = {
           outlineOffset: "3px",
         },
         "::selection": {
-          backgroundColor: "rgb(63 163 154 / 0.3)",
+          backgroundColor: "rgb(91 124 250 / 0.3)",
           color: theme("colors.secondary.DEFAULT"),
         },
       });
