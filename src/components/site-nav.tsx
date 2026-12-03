@@ -12,7 +12,7 @@ const pageLinks = [
 ]
 
 const LINK_CLASS =
-  'rounded-full px-3 py-2 sm:px-4 text-sm font-bold transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/40'
+  'rounded-full px-3 py-2 sm:px-4 text-sm font-bold transition-colors duration-300'
 
 // Floating soft-UI pill shared by every page; the current page sits pressed into it.
 export const SiteNav = (): ReactElement => {
@@ -23,7 +23,7 @@ export const SiteNav = (): ReactElement => {
       <div className="neu-button flex items-center gap-1 rounded-full p-1.5">
         <Link
           href="/"
-          className={`${LINK_CLASS} text-secondary ${pathname === '/' ? 'neu-pressed' : 'hover:text-primary'}`}
+          className={`${LINK_CLASS} ${pathname === '/' ? 'neu-pressed text-accent-deep' : 'text-secondary hover:text-accent-deep'}`}
           aria-label="Peter Fung, home"
           aria-current={pathname === '/' ? 'page' : undefined}
           tabIndex={0}
@@ -41,7 +41,7 @@ export const SiteNav = (): ReactElement => {
             <Link
               key={href}
               href={href}
-              className={`${LINK_CLASS} ${isCurrent ? 'neu-pressed text-secondary' : 'text-ink-soft hover:text-secondary'}`}
+              className={`${LINK_CLASS} ${isCurrent ? 'neu-pressed text-accent-deep' : 'text-ink-soft hover:text-accent-deep'}`}
               aria-current={isCurrent ? 'page' : undefined}
               tabIndex={0}
             >
@@ -53,7 +53,7 @@ export const SiteNav = (): ReactElement => {
         <a
           href="/PeterJosephFungYuRen_Resume.pdf"
           download
-          className={`${LINK_CLASS} inline-flex items-center gap-1.5 text-ink-soft hover:text-secondary`}
+          className={`${LINK_CLASS} inline-flex items-center gap-1.5 text-ink-soft hover:text-accent-deep`}
           aria-label="Download resume"
           tabIndex={0}
           {...trackClick('resume-download', { location: 'nav' })}

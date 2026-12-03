@@ -30,7 +30,7 @@ const RoleHeader = ({ job }: { job: WorkExperience }): ReactElement => (
           href={job.link}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-sm sm:text-base lg:text-lg text-ink-soft underline-offset-4 hover:text-secondary hover:underline"
+          className="text-sm sm:text-base lg:text-lg text-ink-soft underline-offset-4 decoration-accent decoration-2 transition-colors hover:text-accent-deep hover:underline"
           tabIndex={0}
           {...trackClick('company-click', { company: job.company })}
         >
@@ -130,7 +130,7 @@ export const ExperienceExplorer = (): ReactElement => {
               >
                 <LogoWell job={job} size="sm" />
                 <span className="min-w-0">
-                  <span className="block text-base lg:text-lg font-bold leading-snug text-secondary">{job.role}</span>
+                  <span className={`block text-base lg:text-lg font-bold leading-snug transition-colors ${isActive ? 'text-accent-deep' : 'text-secondary'}`}>{job.role}</span>
                   <span className="block text-sm leading-snug text-ink-soft">{job.company}</span>
                 </span>
               </button>

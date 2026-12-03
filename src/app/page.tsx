@@ -53,16 +53,16 @@ const HomePage = (): ReactElement => (
       <div className="relative mt-10 flex flex-wrap items-center justify-center gap-4">
         <Link
           href="/projects"
-          className={`neu-button neu-pressable inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm sm:text-base font-bold text-secondary ${RISE} [animation-delay:420ms]`}
+          className={`neu-button neu-pressable inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm sm:text-base font-bold text-secondary transition-colors hover:text-accent-deep ${RISE} [animation-delay:420ms]`}
           tabIndex={0}
         >
           See my work
-          <ArrowRight size={18} />
+          <ArrowRight size={18} className="text-accent-deep" aria-hidden="true" />
         </Link>
         <a
           href="/PeterJosephFungYuRen_Resume.pdf"
           download
-          className={`neu-button neu-pressable inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm sm:text-base font-bold text-secondary ${RISE} [animation-delay:500ms]`}
+          className={`neu-button neu-pressable inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm sm:text-base font-bold text-secondary transition-colors hover:text-accent-deep ${RISE} [animation-delay:500ms]`}
           aria-label="Download resume"
           tabIndex={0}
           {...trackClick("resume-download", { location: "hero" })}
@@ -114,7 +114,7 @@ const HomePage = (): ReactElement => (
               <span className="text-lg sm:text-xl md:text-2xl font-bold text-secondary">{title}</span>
               <ArrowRight
                 size={22}
-                className="shrink-0 text-primary transition-transform duration-300 group-hover:translate-x-1 group-hover:text-secondary"
+                className="shrink-0 text-primary transition-transform duration-300 group-hover:translate-x-1 group-hover:text-accent-deep"
                 aria-hidden="true"
               />
             </Link>

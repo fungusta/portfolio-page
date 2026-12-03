@@ -11,7 +11,7 @@ interface ProjectShowcaseCardProps {
 }
 
 const ACTION_CLASS =
-  "neu-button neu-pressable inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold text-secondary"
+  "neu-button neu-pressable inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold text-secondary transition-colors hover:text-accent-deep"
 
 // Every preview is the same 16:10 screenshot, sunk into the card like a screen
 const PreviewWell = ({ project }: { project: Project }): ReactElement => (

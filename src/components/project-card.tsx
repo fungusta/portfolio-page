@@ -95,7 +95,7 @@ export function ProjectCard({
             key={tech.name}
             type="button"
             onClick={(event) => handleTechClick(event, tech.link)}
-            className="w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 lg:w-14 lg:h-14 relative rounded-xl transition-all duration-300 ease-in-out hover:scale-110 hover:opacity-80 focus-visible:ring-2 focus-visible:ring-secondary/60"
+            className="w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 lg:w-14 lg:h-14 relative rounded-xl transition-all duration-300 ease-in-out hover:scale-110 hover:opacity-80"
             title={tech.name}
             aria-label={tech.name}
             tabIndex={0}
@@ -112,7 +112,7 @@ export function ProjectCard({
             onClick={handleToggleCoreStack}
             onKeyDown={handleToggleCoreStack}
             aria-expanded={showAllCoreStack}
-            className="text-xs sm:text-sm md:text-base px-2.5 py-1.5 rounded-full bg-secondary/10 text-secondary transition-colors hover:bg-secondary/20 focus-visible:ring-2 focus-visible:ring-secondary/60"
+            className="text-xs sm:text-sm md:text-base px-2.5 py-1.5 rounded-full bg-secondary/10 text-secondary transition-colors hover:bg-secondary/20"
           >
             {showAllCoreStack ? "Show less" : `+${hiddenCoreCount} more`}
           </button>
@@ -134,7 +134,7 @@ export function ProjectCard({
             type="button"
             onClick={(event) => handleServiceClick(event, service.link)}
             onKeyDown={(event) => handleServiceKeyDown(event, service.link)}
-            className="text-xs sm:text-sm md:text-base px-3 py-1.5 rounded-full bg-primary/5 text-primary/80 hover:bg-primary/10 transition-colors focus-visible:ring-2 focus-visible:ring-secondary/60"
+            className="text-xs sm:text-sm md:text-base px-3 py-1.5 rounded-full bg-primary/5 text-primary/80 hover:bg-primary/10 transition-colors"
             aria-label={service.link ? `Open ${service.name} details` : service.name}
             tabIndex={0}
           >

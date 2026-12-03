@@ -55,9 +55,12 @@ const config: Config = {
           DEFAULT: "hsl(var(--muted))",
           foreground: "hsl(var(--muted-foreground))",
         },
+        // Sea-glass teal, kept for interaction only: focus, hover, the current page/tab,
+        // the hero's main call to action and text selection. Text and icons use `deep`
+        // (4.99:1 on the surface); the light shade is for fills that carry no text.
         accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
+          DEFAULT: "#3FA39A",
+          deep: "#1E6F69",
         },
         destructive: {
           DEFAULT: "hsl(var(--destructive))",
@@ -106,10 +109,23 @@ const config: Config = {
     },
   },
   plugins: [
-    function ({ addComponents, theme }: {
+    function ({ addBase, addComponents, theme }: {
+      addBase: any;
       addComponents: any;
       theme: (path: string) => any
     }) {
+      addBase({
+        // One keyboard focus style for the whole site, in the accent so it is easy to spot
+        "*:focus-visible": {
+          outline: `2px solid ${theme("colors.accent.deep")}`,
+          outlineOffset: "3px",
+        },
+        "::selection": {
+          backgroundColor: "rgb(63 163 154 / 0.3)",
+          color: theme("colors.secondary.DEFAULT"),
+        },
+      });
+
       addComponents({
         // Raised Neumorphic Container
         ".container-neumorphic-outset": {
