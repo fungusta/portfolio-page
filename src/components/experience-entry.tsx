@@ -7,7 +7,8 @@ interface ExperienceEntryProps {
   job: WorkExperience
 }
 
-// One role on its own page: logo, role, company, dates, then what the work was.
+// One role on its own page: logo, role, company, dates, then what the work was. The tech stack stays in the
+// data but is not shown, by the owner's choice.
 export const ExperienceEntry = ({ job }: ExperienceEntryProps): ReactElement => (
   <article>
     <div className="flex items-start gap-4">
@@ -41,12 +42,6 @@ export const ExperienceEntry = ({ job }: ExperienceEntryProps): ReactElement => 
           <li key={achievement}>{achievement}</li>
         ))}
       </ul>
-    )}
-    {job.techStack.length > 0 && (
-      <p className="mt-4 font-sans text-sm text-ink-faint">
-        <span className="sr-only">Worked with: </span>
-        {job.techStack.map((item) => item.name).join(" · ")}
-      </p>
     )}
   </article>
 )

@@ -8,7 +8,8 @@ interface ProjectEntryProps {
   project: Project
 }
 
-// One project on its own page: screenshot, write-up, stack and links.
+// One project on its own page: screenshot, write-up and links. The tech stack stays in the data but is not
+// shown, by the owner's choice.
 export const ProjectEntry = ({ project }: ProjectEntryProps): ReactElement => {
   const links = [
     { href: project.liveLink, label: "Try me out!", kind: "live" },
@@ -32,10 +33,6 @@ export const ProjectEntry = ({ project }: ProjectEntryProps): ReactElement => {
       <p className="mt-2 text-ink-soft leading-relaxed">{project.summary}</p>
       {project.note ? <p className="mt-3 text-ink-soft leading-relaxed">{project.note}</p> : null}
 
-      <p className="mt-3 font-sans text-sm text-ink-faint">
-        <span className="sr-only">Built with: </span>
-        {project.stack.map((item) => item.name).join(" · ")}
-      </p>
 
       {links.length > 0 ? (
         <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
