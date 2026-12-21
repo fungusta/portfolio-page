@@ -17,7 +17,7 @@ export const SiteNav = (): ReactElement => {
   const pathname = usePathname()
 
   return (
-    <header className="flex items-center justify-between gap-4 pt-6 sm:pt-10">
+    <header className="flex items-center font-sans justify-between gap-4 pt-6 sm:pt-10">
       <Link
         href="/"
         className={`font-bold text-ink transition-colors hover:text-secondary ${FOCUS_RING}`}

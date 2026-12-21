@@ -14,7 +14,7 @@ const RoleEntry = ({ job }: { job: WorkExperience }): ReactElement => (
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4">
           <h2 className="text-lg sm:text-xl font-bold tracking-tight text-ink">{job.role}</h2>
-          <p className="text-sm text-ink-faint">{job.duration}</p>
+          <p className="font-sans text-sm text-ink-faint">{job.duration}</p>
         </div>
         <a
           href={job.link}
@@ -39,7 +39,7 @@ const RoleEntry = ({ job }: { job: WorkExperience }): ReactElement => (
       </ul>
     )}
     {job.techStack.length > 0 && (
-      <p className="mt-3 text-sm text-ink-faint">
+      <p className="mt-3 font-sans text-sm text-ink-faint">
         <span className="sr-only">Worked with: </span>
         {job.techStack.map((item) => item.name).join(" · ")}
       </p>

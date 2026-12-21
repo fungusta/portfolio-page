@@ -32,7 +32,7 @@ export const ProjectEntry = ({ project }: ProjectEntryProps): ReactElement => {
       <p className="mt-2 text-ink-soft leading-relaxed">{project.summary}</p>
       {project.note ? <p className="mt-3 text-ink-soft leading-relaxed">{project.note}</p> : null}
 
-      <p className="mt-3 text-sm text-ink-faint">
+      <p className="mt-3 font-sans text-sm text-ink-faint">
         <span className="sr-only">Built with: </span>
         {project.stack.map((item) => item.name).join(" · ")}
       </p>
@@ -55,7 +55,7 @@ export const ProjectEntry = ({ project }: ProjectEntryProps): ReactElement => {
           ))}
         </p>
       ) : (
-        <p className="mt-4 text-sm text-ink-faint">{project.status ?? "Currently unavailable"}</p>
+        <p className="mt-4 font-sans text-sm text-ink-faint">{project.status ?? "Currently unavailable"}</p>
       )}
     </article>
   )

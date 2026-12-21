@@ -1,13 +1,21 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Script from "next/script";
-import { Nunito_Sans } from 'next/font/google'
+import { Nunito_Sans, Source_Serif_4 } from 'next/font/google'
 import { UMAMI_DOMAINS, UMAMI_SCRIPT_SRC, UMAMI_WEBSITE_ID } from "@/constants/analytics";
 
 const nunitoSans = Nunito_Sans({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-nunito-sans', // This creates the CSS variable
+})
+
+// Reading text (headings and paragraphs); Nunito Sans stays for small UI text such as the nav and dates
+const sourceSerif = Source_Serif_4({
+  subsets: ['latin'],
+  display: 'swap',
+  axes: ['opsz'],
+  variable: '--font-source-serif',
 })
 
 export const metadata: Metadata = {
@@ -43,8 +51,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={nunitoSans.className}>
-      <body>
+    <html lang="en" className={`${nunitoSans.variable} ${sourceSerif.variable}`}>
+      <body className="font-serif">
         {children}
         <Script
           src={UMAMI_SCRIPT_SRC}

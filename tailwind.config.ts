@@ -56,7 +56,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-nunito-sans)"],
+        sans: ["var(--font-nunito-sans)", "Arial", "sans-serif"],
+        serif: ["var(--font-source-serif)", "Georgia", "serif"],
       },
       keyframes: {
         // Rotating hero word: the old word slides up and out as the new one slides up into place
