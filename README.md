@@ -18,6 +18,15 @@ npm install
 npm run dev
 ```
 
+## Writing a Blog Post
+
+1. Copy `content/posts/_example.md` to `content/posts/<url-slug>.md` (for example `my-first-post.md` becomes `/blog/my-first-post`).
+2. Fill in the `title`, `date` (YYYY-MM-DD) and optional `description` at the top, then write the post in Markdown.
+3. Run `npm run dev` and open `/blog` to preview it. Posts marked `draft: true` only show here.
+4. Delete the `draft: true` line, commit, and run `npm run deploy`.
+
+Images for posts go in `public/images/blog/`.
+
 ## Production Build
 
 ```bash

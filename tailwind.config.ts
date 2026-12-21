@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import typography from "@tailwindcss/typography";
 
 const config: Config = {
   darkMode: ["class"],
@@ -59,6 +60,52 @@ const config: Config = {
         sans: ["var(--font-nunito-sans)", "Arial", "sans-serif"],
         serif: ["var(--font-source-serif)", "Georgia", "serif"],
       },
+      // Blog post body (`prose`), in the site's ink palette with indigo links
+      typography: {
+        DEFAULT: {
+          css: {
+            "--tw-prose-body": "#55535F",
+            "--tw-prose-headings": "#1C1B22",
+            "--tw-prose-lead": "#55535F",
+            "--tw-prose-links": "#201A72",
+            "--tw-prose-bold": "#1C1B22",
+            "--tw-prose-counters": "#6E6B78",
+            "--tw-prose-bullets": "#6E6B78",
+            "--tw-prose-hr": "rgb(28 27 34 / 0.1)",
+            "--tw-prose-quotes": "#55535F",
+            "--tw-prose-quote-borders": "rgb(28 27 34 / 0.15)",
+            "--tw-prose-captions": "#6E6B78",
+            "--tw-prose-code": "#1C1B22",
+            "--tw-prose-pre-code": "#1C1B22",
+            "--tw-prose-pre-bg": "#F4F3F0",
+            "--tw-prose-th-borders": "rgb(28 27 34 / 0.15)",
+            "--tw-prose-td-borders": "rgb(28 27 34 / 0.1)",
+            fontSize: "inherit",
+            a: {
+              fontWeight: "inherit",
+              textDecorationColor: "rgb(32 26 114 / 0.3)",
+              textUnderlineOffset: "4px",
+              "&:hover": { textDecorationColor: "#201A72" },
+            },
+            "h2, h3, h4": { letterSpacing: "-0.01em" },
+            // Inline code as a soft chip, without the default backtick quotes
+            ":not(pre) > code": {
+              fontWeight: "inherit",
+              backgroundColor: "#F4F3F0",
+              borderRadius: "0.25rem",
+              padding: "0.15em 0.35em",
+            },
+            "code::before": { content: "none" },
+            "code::after": { content: "none" },
+            pre: { border: "1px solid rgb(28 27 34 / 0.1)", borderRadius: "0.5rem" },
+            blockquote: { fontStyle: "normal" },
+            // No automatic curly quotes around blockquotes
+            "blockquote p:first-of-type::before": { content: "none" },
+            "blockquote p:last-of-type::after": { content: "none" },
+            img: { borderRadius: "0.5rem" },
+          },
+        },
+      },
       keyframes: {
         // Rotating hero word: the old word slides up and out as the new one slides up into place
         "word-in": {
@@ -74,7 +121,7 @@ const config: Config = {
       },
     },
   },
-  plugins: [],
+  plugins: [typography],
 };
 
 export default config;

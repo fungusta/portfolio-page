@@ -17,9 +17,11 @@ No test suite is configured.
 
 **Stack:** React 19 + Next.js 15 (App Router) + TypeScript + Tailwind CSS. Deployed as a fully static export (`output: 'export'`) to GitHub Pages at peterjosephfung.com.
 
-**Pages:** `/` (Hero, About Me, links to the other pages), `/projects` (one post-style entry per project, `project-entry.tsx`) and `/experience` (chronological role list, `experience-list.tsx`). Each page wraps its content in `SiteFrame` (`src/components/site-frame.tsx`): a single narrow reading column (`max-w-2xl`) with a plain header (`site-nav.tsx`) and the Contact footer.
+**Pages:** `/` (Hero, About Me, links to the other pages), `/projects` (one post-style entry per project, `project-entry.tsx`) `/experience` (chronological role list, `experience-list.tsx`) and `/blog` (posts, see below). Each page wraps its content in `SiteFrame` (`src/components/site-frame.tsx`): a single narrow reading column (`max-w-2xl`) with a plain header (`site-nav.tsx`) and the Contact footer.
 
 **Scrolling and motion:** Plain native browser scrolling with no snapping or scroll-jacking (the owner tried both and prefers free scroll). Content is simply there: no scroll-reveal or entrance animations, no pointer-tracking effects, no decorative shapes, no hover zoom or lift. The only motion is the hero photo carousel and the rotating hero title.
+
+**Blog (`content/posts/*.md` → `src/lib/posts.ts`):** Posts are Markdown files with frontmatter (`title`, `date` as YYYY-MM-DD, optional `description`, optional `draft: true`); the file name is the slug, and `_`-prefixed files are ignored (`_example.md` is the authoring template). `posts.ts` reads them at build time and renders HTML with unified (remark-gfm, rehype-slug, rehype-pretty-code/shiki), so posts ship no client JS. Drafts show only in `npm run dev`. Post bodies are styled by `@tailwindcss/typography` (`prose`), themed in `tailwind.config.ts`. The nav's Blog link and the home page's Writing section stay hidden until a post is published. With zero posts, `/blog/[slug]` builds one `no-posts-yet` placeholder that renders the 404 page, because a static export refuses a dynamic route that builds nothing.
 
 **Data layer (`src/constants/`):** Portfolio content lives here as typed constants: `projects.ts` (featured and archived projects), `work-experience.ts` (timeline roles), `resources.ts` (older content), `site.ts` (per-page metadata helper).
 

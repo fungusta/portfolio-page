@@ -8,19 +8,25 @@ import { trackClick } from '@/constants/analytics'
 const pageLinks = [
   { href: '/projects', label: 'Projects' },
   { href: '/experience', label: 'Experience' },
+  { href: '/blog', label: 'Blog' },
 ]
+
+interface SiteNavProps {
+  // Hides the Blog link until the first post is published
+  hasPosts: boolean
+}
 
 const FOCUS_RING = 'rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/40'
 
-// Plain header shared by every page: name on the left, page links on the right.
-export const SiteNav = (): ReactElement => {
+// Plain header shared by every page: name on the left, page links on the right (below it on narrow phones).
+export const SiteNav = ({ hasPosts }: SiteNavProps): ReactElement => {
   const pathname = usePathname()
 
   return (
-    <header className="flex items-center font-sans justify-between gap-4 pt-6 sm:pt-10">
+    <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-6 sm:pt-10 font-sans">
       <Link
         href="/"
-        className={`font-bold text-ink transition-colors hover:text-secondary ${FOCUS_RING}`}
+        className={`whitespace-nowrap font-bold text-ink transition-colors hover:text-secondary ${FOCUS_RING}`}
         aria-label="Peter Fung, home"
         aria-current={pathname === '/' ? 'page' : undefined}
         tabIndex={0}
@@ -29,9 +35,10 @@ export const SiteNav = (): ReactElement => {
       </Link>
 
       <nav aria-label="Main">
-        <ul className="flex items-center gap-4 sm:gap-6 text-sm sm:text-base">
+        <ul className="flex items-center gap-4 whitespace-nowrap sm:gap-6 text-sm sm:text-base">
           {pageLinks.map(({ href, label }) => {
-            const isCurrent = pathname === href
+            if (href === '/blog' && !hasPosts) return null
+            const isCurrent = pathname === href || pathname.startsWith(`${href}/`)
 
             return (
               <li key={href}>
