@@ -1,10 +1,11 @@
 import type { ReactElement } from "react"
 import Link from "next/link"
+import { LengthToggle, LengthView } from "@/components/length-view"
 import { SiteFrame } from "@/components/site-frame"
 import { LeaderRow } from "@/components/ui/leader-row"
 import { trackClick } from "@/constants/analytics"
 import { projects, type Project } from "@/constants/projects"
-import { MORE_LINK, TEXT_LINK } from "@/constants/styles"
+import { LONG_ONLY, MORE_LINK, SHORT_ONLY, TEXT_LINK } from "@/constants/styles"
 import { workExperiences } from "@/constants/work-experience"
 import { formatYearSpan } from "@/lib/format"
 import { formatPostDate, getAllPosts } from "@/lib/posts"
@@ -25,103 +26,135 @@ const primaryLink = (project: Project): { href: string; kind: string } | null =>
 
 // The home page is the whole site at a glance: intro, then one-line indexes of writing, work and projects,
 // each linking on to its full page. The lists carry no visible titles; their headings are for screen readers.
+// A Short / Long toggle switches between a brief page and one with the fuller bio and a line of detail per row.
 const HomePage = (): ReactElement => {
   const posts = getAllPosts()
 
   return (
     <SiteFrame showNav={false}>
-      <section aria-label="Introduction">
-        <h1 className="text-xl font-semibold tracking-tight text-ink">Peter Fung</h1>
-        <p className="text-ink-faint">Software Engineer, Singapore</p>
-        <p className="mt-6 text-ink leading-relaxed">
-          Software engineer on the Singpass team at GovTech. Before that I built AI agents at NCS. I love to build
-          fun and interesting apps, and I care about making software easier to use, understand and enjoy.
-        </p>
-        <p className="mt-4 text-ink leading-relaxed">
-          I use AI every day, in my life and my work, and I&apos;ve built workflows for working side by side with it.
-          I&apos;m always trying out new AI tools and keeping the ones that earn a place in my workflow.
-        </p>
-      </section>
+      <LengthView>
+        <section aria-label="Introduction">
+          <div className="flex items-baseline justify-between gap-4">
+            <div>
+              <h1 className="text-xl font-semibold tracking-tight text-ink">Peter Fung</h1>
+              <p className="text-ink-faint">Software Engineer, Singapore</p>
+            </div>
+            <LengthToggle />
+          </div>
+          <p className="mt-6 text-ink leading-relaxed">
+            Software engineer on the Singpass team at GovTech. Before that I built AI agents at NCS. I love to build
+            fun and interesting apps, and I care about making software easier to use, understand and enjoy.
+          </p>
+          <p className={`mt-4 text-ink leading-relaxed ${SHORT_ONLY}`}>
+            I use AI every day, in my life and my work, and I&apos;ve built workflows for working side by side with it.
+            I&apos;m always trying out new AI tools and keeping the ones that earn a place in my workflow.
+          </p>
+          <div className={LONG_ONLY}>
+            <p className="mt-4 text-ink leading-relaxed">
+              <span className="font-semibold">Software engineering.</span> Experienced in production-level
+              applications, implementing platforms, features and AI agent integrations. Focusing on end-to-end
+              implementations, from requirements to production deployment.
+            </p>
+            <p className="mt-4 text-ink leading-relaxed">
+              <span className="font-semibold">AI native.</span> I use AI in my daily life, from handling my life and
+              tasks to my work. I have developed workflows to better communicate with AI and work side by side with it
+              to be more effective. I&apos;m always trying out new AI tools and keeping the ones that earn a place in my
+              workflow.
+            </p>
+          </div>
+        </section>
 
-      {posts.length > 0 ? (
-        <section aria-labelledby="writing-heading" className="mt-12">
-          <h2 id="writing-heading" className="sr-only">
-            Writing
+        {posts.length > 0 ? (
+          <section aria-labelledby="writing-heading" className="mt-12">
+            <h2 id="writing-heading" className="sr-only">
+              Writing
+            </h2>
+            <ul>
+              {posts.slice(0, HOME_POST_COUNT).map((post) => (
+                <LeaderRow
+                  key={post.slug}
+                  aside={<time dateTime={post.date}>{formatPostDate(post.date)}</time>}
+                  longNote={post.description}
+                >
+                  <Link href={`/blog/${post.slug}`} className={TEXT_LINK} tabIndex={0}>
+                    {post.title}
+                  </Link>
+                </LeaderRow>
+              ))}
+            </ul>
+            <p className="mt-2">
+              <Link href="/blog" className={MORE_LINK} tabIndex={0}>
+                All posts →
+              </Link>
+            </p>
+          </section>
+        ) : null}
+
+        <section aria-labelledby="work-heading" className="mt-12">
+          <h2 id="work-heading" className="sr-only">
+            Work
           </h2>
           <ul>
-            {posts.slice(0, HOME_POST_COUNT).map((post) => (
-              <LeaderRow key={post.slug} aside={<time dateTime={post.date}>{formatPostDate(post.date)}</time>}>
-                <Link href={`/blog/${post.slug}`} className={TEXT_LINK} tabIndex={0}>
-                  {post.title}
-                </Link>
+            {workExperiences.map((job) => (
+              <LeaderRow
+                key={job.company}
+                detail={shortCompany(job.company)}
+                aside={formatYearSpan(job.duration)}
+                longNote={job.description}
+              >
+                <span className="text-ink">{job.role}</span>
               </LeaderRow>
             ))}
           </ul>
           <p className="mt-2">
-            <Link href="/blog" className={MORE_LINK} tabIndex={0}>
-              All posts →
+            <Link href="/experience" className={MORE_LINK} tabIndex={0}>
+              Full experience →
             </Link>
           </p>
         </section>
-      ) : null}
 
-      <section aria-labelledby="work-heading" className="mt-12">
-        <h2 id="work-heading" className="sr-only">
-          Work
-        </h2>
-        <ul>
-          {workExperiences.map((job) => (
-            <LeaderRow key={job.company} detail={shortCompany(job.company)} aside={formatYearSpan(job.duration)}>
-              <span className="text-ink">{job.role}</span>
-            </LeaderRow>
-          ))}
-        </ul>
-        <p className="mt-2">
-          <Link href="/experience" className={MORE_LINK} tabIndex={0}>
-            Full experience →
-          </Link>
-        </p>
-      </section>
+        <section aria-labelledby="projects-heading" className="mt-12">
+          <h2 id="projects-heading" className="sr-only">
+            Projects
+          </h2>
+          <ul>
+            {projects.map((project) => {
+              const link = primaryLink(project)
 
-      <section aria-labelledby="projects-heading" className="mt-12">
-        <h2 id="projects-heading" className="sr-only">
-          Projects
-        </h2>
-        <ul>
-          {projects.map((project) => {
-            const link = primaryLink(project)
-
-            return (
-              <LeaderRow
-                key={project.title}
-                detail={project.tagline}
-                aside={link ? <span aria-hidden="true">↗</span> : null}
-              >
-                {link ? (
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={TEXT_LINK}
-                    aria-label={`${project.title} (opens in a new tab)`}
-                    tabIndex={0}
-                    {...trackClick("project-click", { project: project.title, link: link.kind })}
-                  >
-                    {project.title}
-                  </a>
-                ) : (
-                  <span className="text-ink">{project.title}</span>
-                )}
-              </LeaderRow>
-            )
-          })}
-        </ul>
-        <p className="mt-2">
-          <Link href="/projects" className={MORE_LINK} tabIndex={0}>
-            All projects →
-          </Link>
-        </p>
-      </section>
+              return (
+                <LeaderRow
+                  key={project.title}
+                  detail={project.tagline}
+                  detailClassName={SHORT_ONLY}
+                  aside={link ? <span aria-hidden="true">↗</span> : null}
+                  longNote={project.summary}
+                >
+                  {link ? (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={TEXT_LINK}
+                      aria-label={`${project.title} (opens in a new tab)`}
+                      tabIndex={0}
+                      {...trackClick("project-click", { project: project.title, link: link.kind })}
+                    >
+                      {project.title}
+                    </a>
+                  ) : (
+                    <span className="text-ink">{project.title}</span>
+                  )}
+                </LeaderRow>
+              )
+            })}
+          </ul>
+          <p className="mt-2">
+            <Link href="/projects" className={MORE_LINK} tabIndex={0}>
+              All projects →
+            </Link>
+          </p>
+        </section>
+      </LengthView>
     </SiteFrame>
   )
 }

@@ -9,7 +9,7 @@ export const UMAMI_SCRIPT_SRC = "https://cloud.umami.is/script.js"
 // Only these hosts are counted, so local dev visits never show up in the stats
 export const UMAMI_DOMAINS = "peterjosephfung.com,www.peterjosephfung.com"
 
-export type TrackedEvent = "resume-download" | "contact-click" | "project-click" | "company-click"
+export type TrackedEvent = "resume-download" | "contact-click" | "project-click" | "company-click" | "length-toggle"
 
 type EventAttributes = Record<`data-umami-event${string}`, string>
 
