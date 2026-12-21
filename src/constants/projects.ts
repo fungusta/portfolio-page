@@ -20,7 +20,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     title: "PayMeLah",
-    tagline: "Bill splitting with receipt scanning, on iOS and web",
+    tagline: "Bill splitting with receipt scanning, on iOS",
     summary: "A React Native and FastAPI group bill-splitting app for receipt scanning, shared expense tracking, and automated settlements.",
     note:
       "My friends David and Jared kept complaining about having to pay for Bill Bear, so I built a free alternative where the only one who pays is me, in server bills. Its OCR and AI receipt-parsing pipeline reduces manual input time by over 70%, while itemised and shared-item splitting keeps every group settlement clear.",
