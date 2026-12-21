@@ -43,5 +43,6 @@ export const ExperienceEntry = ({ job }: ExperienceEntryProps): ReactElement => 
         ))}
       </ul>
     )}
+    {job.reflection && <p className="mt-8 text-ink leading-relaxed">{job.reflection}</p>}
   </article>
 )
