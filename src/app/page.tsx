@@ -72,10 +72,6 @@ const HomePage = (): ReactElement => {
               itself is quite a sad place, and I want to do what I can to make it better.
             </p>
             <p className="mt-4 text-ink leading-relaxed">
-              Volunteering to visit the elderly who don&apos;t have any family taking care of them and can&apos;t
-              afford basic necessities, I can only imagine what that might feel like.
-            </p>
-            <p className="mt-4 text-ink leading-relaxed">
               University was the place that changed me the most. It challenged who I thought I was and who I wanted
               to become. I always saw myself as academically inclined, but the bell curve told me otherwise. So
               nowadays I try to be more all-rounded: yes, being technical is important, but my communication has to
