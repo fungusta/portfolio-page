@@ -7,6 +7,11 @@ type Length = 'short' | 'long'
 
 const LENGTHS: Length[] = ['short', 'long']
 
+const LABELS: Record<Length, { text: string; ariaLabel: string }> = {
+  short: { text: 'Short', ariaLabel: 'Short version' },
+  long: { text: 'Yap', ariaLabel: 'Yap (long version)' },
+}
+
 const LengthContext = createContext<{ length: Length; setLength: (length: Length) => void } | null>(null)
 
 // Wraps a page that has a short and a long version. Both are in the HTML; this only flips data-length,
@@ -23,7 +28,7 @@ export const LengthView = ({ children }: { children: ReactNode }): ReactElement 
   )
 }
 
-// "Short / Long" switch; place it anywhere inside a <LengthView>.
+// "Short / Yap" switch; place it anywhere inside a <LengthView>.
 export const LengthToggle = (): ReactElement | null => {
   const context = useContext(LengthContext)
   if (!context) return null
@@ -55,16 +60,16 @@ export const LengthToggle = (): ReactElement | null => {
               id={`length-${option}`}
               type="button"
               aria-pressed={isCurrent}
-              aria-label={`${option === 'short' ? 'Short' : 'Long'} version`}
+              aria-label={LABELS[option].ariaLabel}
               tabIndex={0}
               onClick={() => setLength(option)}
               onKeyDown={handleKeyDown}
-              className={`rounded-sm capitalize transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/30 ${
+              className={`rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/30 ${
                 isCurrent ? 'text-ink underline decoration-ink underline-offset-4' : 'text-ink-faint hover:text-ink'
               }`}
               {...trackClick('length-toggle', { version: option })}
             >
-              {option}
+              {LABELS[option].text}
             </button>
           </span>
         )
