@@ -9,7 +9,8 @@ interface SectionHeadingProps {
   className?: string
 }
 
-// Page title (h1) or section title (h2), with an optional lede.
+// Page title (h1) or section title (h2), with an optional lede. Headings are body-sized and set apart by
+// weight and space alone, as the owner prefers.
 export const SectionHeading = ({
   title,
   description,
@@ -18,11 +19,10 @@ export const SectionHeading = ({
   className = "",
 }: SectionHeadingProps): ReactElement => {
   const Heading = isPageTitle ? "h1" : "h2"
-  const size = isPageTitle ? "text-2xl sm:text-3xl" : "text-lg sm:text-xl"
 
   return (
     <div className={className}>
-      <Heading id={id} className={`${size} font-semibold tracking-tight text-ink`}>
+      <Heading id={id} className="font-semibold text-ink">
         {title}
       </Heading>
       {description ? <p className="mt-2 text-ink-faint leading-relaxed">{description}</p> : null}

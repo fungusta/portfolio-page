@@ -13,7 +13,7 @@ const RoleEntry = ({ job }: { job: WorkExperience }): ReactElement => (
       </span>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-          <h2 className="text-lg font-semibold tracking-tight text-ink">{job.role}</h2>
+          <h2 className="font-semibold text-ink">{job.role}</h2>
           <p className="font-sans text-sm text-ink-faint">{job.duration}</p>
         </div>
         <a
