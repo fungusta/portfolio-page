@@ -5,6 +5,8 @@ export interface TechStackItem {
 }
 
 export interface WorkExperience {
+  // URL of the role's own page: /experience/<slug>
+  slug: string
   company: string
   role: string
   logo: string
@@ -17,6 +19,7 @@ export interface WorkExperience {
 
 export const workExperiences: WorkExperience[] = [
   {
+    slug: "govtech",
     company: "GovTech Singapore",
     role: "Software Engineer",
     logo: "images/govtech-logo.jpg",
@@ -27,6 +30,7 @@ export const workExperiences: WorkExperience[] = [
     techStack: [],
   },
   {
+    slug: "ncs",
     company: "NCS",
     role: "AI Engineer",
     logo: "images/ncs-logo.png",
@@ -49,6 +53,7 @@ export const workExperiences: WorkExperience[] = [
     ],
   },
   {
+    slug: "ryde",
     company: "Ryde",
     role: "Frontend Engineer Intern",
     logo: "images/ryde-logo.png",
@@ -67,6 +72,7 @@ export const workExperiences: WorkExperience[] = [
     ],
   },
   {
+    slug: "economy-v1",
     company: "Economy-v1",
     role: "Frontend Developer",
     logo: "images/economy-v1-logo.png",
@@ -84,6 +90,7 @@ export const workExperiences: WorkExperience[] = [
     ],
   },
   {
+    slug: "csa",
     company: "Cyber Security Agency of Singapore (CSA)",
     role: "Mobile Cybersecurity Intern",
     logo: "images/csa-logo.jpg",
@@ -100,6 +107,7 @@ export const workExperiences: WorkExperience[] = [
     ],
   },
   {
+    slug: "witz-u",
     company: "Witz-U",
     role: "Mobile App Developer",
     logo: "images/witzu-logo.png",
@@ -116,6 +124,7 @@ export const workExperiences: WorkExperience[] = [
     ],
   },
   {
+    slug: "dynamite-games",
     company: "Dynamite Games",
     role: "Software Engineer Intern",
     logo: "images/dynamite-games-logo.png",

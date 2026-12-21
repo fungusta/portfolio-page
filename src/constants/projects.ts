@@ -1,6 +1,8 @@
 export type StackItem = { name: string; icon: string; link: string }
 
 export type Project = {
+  // URL of the project's own page: /projects/<slug>
+  slug: string
   title: string
   // One line for the home page index
   tagline: string
@@ -19,6 +21,7 @@ export type Project = {
 // Newest first
 export const projects: Project[] = [
   {
+    slug: "paymelah",
     title: "PayMeLah",
     tagline: "Bill splitting with receipt scanning, on iOS",
     summary: "A React Native and FastAPI group bill-splitting app for receipt scanning, shared expense tracking, and automated settlements.",
@@ -34,6 +37,7 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "cat-type",
     title: "Cat Type",
     tagline: "A tiny cat that follows your cursor and types along",
     summary: "A Python desktop companion for Windows, macOS, and Linux that puts a tiny animated cat beside your cursor and taps along while you type.",
@@ -50,6 +54,7 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "homecooked",
     title: "HomeCooked",
     tagline: "Turns any recipe page or Instagram post into a clean recipe",
     summary: "A React and Next.js app for recipe management, web scraping, and AI-assisted recipe creation.",
@@ -65,6 +70,7 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "rainoracle",
     title: "RainOracle",
     tagline: "Rain forecasts for exactly where you are",
     summary: "Minimalist weather app for fast, location-specific rain forecasts.",
@@ -77,6 +83,7 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "fabook",
     title: "FABook",
     tagline: "Address book for financial advisors",
     summary: "Digital address book for financial advisors.",
@@ -85,6 +92,7 @@ export const projects: Project[] = [
     stack: [{ name: "Java", icon: "images/tech-logos/java.svg", link: "https://www.java.com/" }],
   },
   {
+    slug: "stiks",
     title: "Stiks The Game",
     tagline: "2D hack-and-slash platformer",
     summary: "2D hack-and-slash platformer.",

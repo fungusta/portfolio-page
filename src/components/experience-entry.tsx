@@ -1,11 +1,15 @@
 import type { ReactElement } from "react"
 import Image from "next/image"
 import { trackClick } from "@/constants/analytics"
-import { ENTRY_DIVIDER } from "@/constants/styles"
-import { workExperiences, type WorkExperience } from "@/constants/work-experience"
+import type { WorkExperience } from "@/constants/work-experience"
 
-const RoleEntry = ({ job }: { job: WorkExperience }): ReactElement => (
-  <li className={ENTRY_DIVIDER}>
+interface ExperienceEntryProps {
+  job: WorkExperience
+}
+
+// One role on its own page: logo, role, company, dates, then what the work was.
+export const ExperienceEntry = ({ job }: ExperienceEntryProps): ReactElement => (
+  <article>
     <div className="flex items-start gap-4">
       {/* One percentage radius for every logo; it clips the corners some PNGs ship with, so all tiles match */}
       <span className="relative mt-1 h-10 w-10 shrink-0 overflow-hidden rounded-[25%] border border-ink/10">
@@ -13,7 +17,7 @@ const RoleEntry = ({ job }: { job: WorkExperience }): ReactElement => (
       </span>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-          <h2 className="font-semibold text-ink">{job.role}</h2>
+          <h1 className="font-semibold text-ink">{job.role}</h1>
           <p className="font-sans text-sm text-ink-faint">{job.duration}</p>
         </div>
         <a
@@ -30,7 +34,7 @@ const RoleEntry = ({ job }: { job: WorkExperience }): ReactElement => (
       </div>
     </div>
 
-    <p className="mt-4 text-ink-soft leading-relaxed">{job.description}</p>
+    <p className="mt-6 text-ink-soft leading-relaxed">{job.description}</p>
     {job.achievements.length > 0 && (
       <ul className="mt-3 list-disc space-y-1.5 pl-5 text-ink-soft leading-relaxed marker:text-ink-faint">
         {job.achievements.map((achievement) => (
@@ -39,19 +43,10 @@ const RoleEntry = ({ job }: { job: WorkExperience }): ReactElement => (
       </ul>
     )}
     {job.techStack.length > 0 && (
-      <p className="mt-3 font-sans text-sm text-ink-faint">
+      <p className="mt-4 font-sans text-sm text-ink-faint">
         <span className="sr-only">Worked with: </span>
         {job.techStack.map((item) => item.name).join(" · ")}
       </p>
     )}
-  </li>
-)
-
-// Every role, newest first, as a plain chronological list.
-export const ExperienceList = (): ReactElement => (
-  <ol className="space-y-10">
-    {workExperiences.map((job) => (
-      <RoleEntry key={job.company} job={job} />
-    ))}
-  </ol>
+  </article>
 )

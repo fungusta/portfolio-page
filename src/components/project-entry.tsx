@@ -2,13 +2,13 @@ import type { ReactElement } from "react"
 import Image from "next/image"
 import { trackClick } from "@/constants/analytics"
 import type { Project } from "@/constants/projects"
-import { ENTRY_DIVIDER, TEXT_LINK } from "@/constants/styles"
+import { TEXT_LINK } from "@/constants/styles"
 
 interface ProjectEntryProps {
   project: Project
 }
 
-// One project as a post-style entry: screenshot, write-up, stack and links.
+// One project on its own page: screenshot, write-up, stack and links.
 export const ProjectEntry = ({ project }: ProjectEntryProps): ReactElement => {
   const links = [
     { href: project.liveLink, label: "Try me out!", kind: "live" },
@@ -17,7 +17,7 @@ export const ProjectEntry = ({ project }: ProjectEntryProps): ReactElement => {
   ].filter((link): link is { href: string; label: string; kind: string } => Boolean(link.href))
 
   return (
-    <article className={ENTRY_DIVIDER}>
+    <article>
       <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-ink/10">
         <Image
           src={`/${project.preview}`}
@@ -28,7 +28,7 @@ export const ProjectEntry = ({ project }: ProjectEntryProps): ReactElement => {
         />
       </div>
 
-      <h2 className="mt-5 font-semibold text-ink">{project.title}</h2>
+      <h1 className="mt-6 font-semibold text-ink">{project.title}</h1>
       <p className="mt-2 text-ink-soft leading-relaxed">{project.summary}</p>
       {project.note ? <p className="mt-3 text-ink-soft leading-relaxed">{project.note}</p> : null}
 

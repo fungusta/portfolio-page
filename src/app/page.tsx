@@ -5,7 +5,7 @@ import { ProfileHeader } from "@/components/profile-header"
 import { SiteFrame } from "@/components/site-frame"
 import { LeaderRow } from "@/components/ui/leader-row"
 import { trackClick } from "@/constants/analytics"
-import { projects, type Project } from "@/constants/projects"
+import { projects } from "@/constants/projects"
 import { LONG_ONLY, MORE_LINK, SHORT_ONLY, TEXT_LINK } from "@/constants/styles"
 import { workExperiences } from "@/constants/work-experience"
 import { formatYearSpan } from "@/lib/format"
@@ -18,19 +18,11 @@ const shortCompany = (company: string): string => company.match(/\(([^)]+)\)$/)?
 const HOME_POST_COUNT = 5
 
 // The short version of the page lists only these; Yap lists everything
-const SHORT_COMPANIES = new Set(["GovTech Singapore", "NCS"])
-const SHORT_PROJECTS = new Set(["PayMeLah", "Cat Type"])
-
-// The link a project's name opens: the live app if there is one, else the App Store, else the code
-const primaryLink = (project: Project): { href: string; kind: string } | null => {
-  if (project.liveLink) return { href: project.liveLink, kind: "live" }
-  if (project.appStoreLink) return { href: project.appStoreLink, kind: "app-store" }
-  if (project.codeLink) return { href: project.codeLink, kind: "code" }
-  return null
-}
+const SHORT_COMPANIES = new Set(["govtech", "ncs"])
+const SHORT_PROJECTS = new Set(["paymelah", "cat-type"])
 
 // The home page is the whole site at a glance: intro, then one-line indexes of writing, work and projects,
-// each linking on to its full page. The lists carry no visible titles; their headings are for screen readers.
+// each row linking to its own page. The lists carry no visible titles; their headings are for screen readers.
 // A Short / Yap toggle switches between a brief page (current roles and top projects only) and one with the
 // fuller bio, every role and project, and a line of detail per row.
 const HomePage = (): ReactElement => {
@@ -115,21 +107,18 @@ const HomePage = (): ReactElement => {
           <ul>
             {workExperiences.map((job) => (
               <LeaderRow
-                key={job.company}
+                key={job.slug}
                 detail={shortCompany(job.company)}
                 aside={formatYearSpan(job.duration)}
                 longNote={job.description}
-                isLongOnly={!SHORT_COMPANIES.has(job.company)}
+                isLongOnly={!SHORT_COMPANIES.has(job.slug)}
               >
-                <span className="text-ink">{job.role}</span>
+                <Link href={`/experience/${job.slug}`} className={TEXT_LINK} tabIndex={0}>
+                  {job.role}
+                </Link>
               </LeaderRow>
             ))}
           </ul>
-          <p className="mt-2">
-            <Link href="/experience" className={MORE_LINK} tabIndex={0}>
-              Full experience →
-            </Link>
-          </p>
         </section>
 
         <section aria-labelledby="projects-heading" className="mt-12">
@@ -137,42 +126,25 @@ const HomePage = (): ReactElement => {
             Projects
           </h2>
           <ul>
-            {projects.map((project) => {
-              const link = primaryLink(project)
-
-              return (
-                <LeaderRow
-                  key={project.title}
-                  detail={project.tagline}
-                  detailClassName={SHORT_ONLY}
-                  aside={link ? <span aria-hidden="true">↗</span> : null}
-                  longNote={project.summary}
-                  isLongOnly={!SHORT_PROJECTS.has(project.title)}
+            {projects.map((project) => (
+              <LeaderRow
+                key={project.slug}
+                detail={project.tagline}
+                detailClassName={SHORT_ONLY}
+                longNote={project.summary}
+                isLongOnly={!SHORT_PROJECTS.has(project.slug)}
+              >
+                <Link
+                  href={`/projects/${project.slug}`}
+                  className={TEXT_LINK}
+                  tabIndex={0}
+                  {...trackClick("project-click", { project: project.title, link: "page" })}
                 >
-                  {link ? (
-                    <a
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={TEXT_LINK}
-                      aria-label={`${project.title} (opens in a new tab)`}
-                      tabIndex={0}
-                      {...trackClick("project-click", { project: project.title, link: link.kind })}
-                    >
-                      {project.title}
-                    </a>
-                  ) : (
-                    <span className="text-ink">{project.title}</span>
-                  )}
-                </LeaderRow>
-              )
-            })}
+                  {project.title}
+                </Link>
+              </LeaderRow>
+            ))}
           </ul>
-          <p className="mt-2">
-            <Link href="/projects" className={MORE_LINK} tabIndex={0}>
-              All projects →
-            </Link>
-          </p>
         </section>
       </LengthView>
     </SiteFrame>

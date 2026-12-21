@@ -7,8 +7,8 @@ interface LeaderRowProps {
   detail?: ReactNode
   // Extra classes for the detail, e.g. SHORT_ONLY to drop it from the long version
   detailClassName?: string
-  // Right-hand value, e.g. a date or ↗
-  aside: ReactNode
+  // Right-hand value, e.g. a date; without one the row has no dotted leader
+  aside?: ReactNode
   // A sentence or two under the row, shown only in the long version of the page
   longNote?: ReactNode
   // Leave the whole row out of the short version of the page
@@ -35,8 +35,12 @@ export const LeaderRow = ({
           </span>
         ) : null}
       </span>
-      <span aria-hidden="true" className="min-w-4 flex-1 -translate-y-1 border-b border-dotted border-ink/25" />
-      <span className="shrink-0 font-sans text-sm text-ink-faint">{aside}</span>
+      {aside ? (
+        <>
+          <span aria-hidden="true" className="min-w-4 flex-1 -translate-y-1 border-b border-dotted border-ink/25" />
+          <span className="shrink-0 font-sans text-sm text-ink-faint">{aside}</span>
+        </>
+      ) : null}
     </div>
     {longNote ? <p className={`${LONG_ONLY} mt-1 mb-3 text-ink-soft leading-relaxed`}>{longNote}</p> : null}
   </li>
