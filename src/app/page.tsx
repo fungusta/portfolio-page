@@ -1,111 +1,126 @@
 import type { ReactElement } from "react"
 import Link from "next/link"
-import { PostList } from "@/components/post-list"
-import { ProfileImageCarousel } from "@/components/profile-image-carousel"
-import { RotatingTitle } from "@/components/rotating-title"
 import { SiteFrame } from "@/components/site-frame"
-import { SectionHeading } from "@/components/ui/section-heading"
+import { LeaderRow } from "@/components/ui/leader-row"
 import { trackClick } from "@/constants/analytics"
-import { TEXT_LINK } from "@/constants/styles"
-import { getAllPosts } from "@/lib/posts"
+import { projects, type Project } from "@/constants/projects"
+import { MORE_LINK, TEXT_LINK } from "@/constants/styles"
+import { workExperiences } from "@/constants/work-experience"
+import { formatYearSpan } from "@/lib/format"
+import { formatPostDate, getAllPosts } from "@/lib/posts"
 
-// The hero's rotating role; the first word is shown on load, so keep the job title first
-const heroRoles = ["Software Engineer", "AI Native", "Problem Solver", "Tinkerer", "Fan of good UIs"]
-
-const exploreLinks = [
-  { href: "/projects", title: "Projects", blurb: "Things I've designed, built and shipped." },
-  { href: "/experience", title: "Experience", blurb: "Where I've worked and what I did there." },
-]
+// "Cyber Security Agency of Singapore (CSA)" -> "CSA", so long names stay on one line in the index
+const shortCompany = (company: string): string => company.match(/\(([^)]+)\)$/)?.[1] ?? company
 
 // How many recent posts the home page lists before linking to the rest
-const HOME_POST_COUNT = 3
+const HOME_POST_COUNT = 5
 
+// The link a project's name opens: the live app if there is one, else the App Store, else the code
+const primaryLink = (project: Project): { href: string; kind: string } | null => {
+  if (project.liveLink) return { href: project.liveLink, kind: "live" }
+  if (project.appStoreLink) return { href: project.appStoreLink, kind: "app-store" }
+  if (project.codeLink) return { href: project.codeLink, kind: "code" }
+  return null
+}
+
+// The home page is the whole site at a glance: intro, then one-line indexes of writing, work and projects,
+// each linking on to its full page. The lists carry no visible titles; their headings are for screen readers.
 const HomePage = (): ReactElement => {
   const posts = getAllPosts()
 
   return (
-    <SiteFrame>
+    <SiteFrame showNav={false}>
       <section aria-label="Introduction">
-        <div className="relative h-20 w-20 sm:h-24 sm:w-24 overflow-hidden rounded-full">
-          <ProfileImageCarousel
-            images={["images/headshot.jpg", "images/mountains.jpg", "images/casualshot.jpg", "images/drone.jpeg"]}
-            interval={3000}
-            alt="Peter Fung profile photo"
-          />
-        </div>
-
-        <h1 className="mt-6 text-3xl sm:text-4xl font-bold tracking-tight text-ink">Peter Fung</h1>
-        <p className="mt-1 text-lg sm:text-xl font-semibold text-secondary">
-          <RotatingTitle words={heroRoles} />
+        <h1 className="text-xl font-semibold tracking-tight text-ink">Peter Fung</h1>
+        <p className="text-ink-faint">Software Engineer, Singapore</p>
+        <p className="mt-6 text-ink leading-relaxed">
+          Software engineer on the Singpass team at GovTech. Before that I built AI agents at NCS. I love to build
+          fun and interesting apps, and I care about making software easier to use, understand and enjoy.
         </p>
-        <p className="mt-4 text-lg text-ink-soft leading-relaxed">I love to build fun and interesting apps.</p>
-
-        <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-          <Link href="/projects" className={TEXT_LINK} tabIndex={0}>
-            See my work
-          </Link>
-          <a
-            href="/PeterJosephFungYuRen_Resume.pdf"
-            download
-            className={TEXT_LINK}
-            aria-label="Download resume"
-            tabIndex={0}
-            {...trackClick("resume-download", { location: "hero" })}
-          >
-            Download resume
-          </a>
-        </p>
-      </section>
-
-      <section aria-labelledby="about-heading" className="mt-14 sm:mt-16">
-        <SectionHeading id="about-heading" title="About me" />
-        <p className="mt-3 text-ink-soft leading-relaxed">
-          I&apos;m very interested in how to improve applications to help users use them, understand them and enjoy them more.
-        </p>
-
-        <h3 className="mt-8 text-lg font-bold text-ink">Software engineering</h3>
-        <p className="mt-2 text-ink-soft leading-relaxed">
-          Experienced in production-level applications, implementing platforms, features and AI agent integrations.
-          Focusing on end-to-end implementations, from requirements to production deployment.
-        </p>
-
-        <h3 className="mt-6 text-lg font-bold text-ink">AI native</h3>
-        <p className="mt-2 text-ink-soft leading-relaxed">
-          I use AI in my daily life, from handling my life and tasks to my work. I have developed workflows to better
-          communicate with AI and work side by side with it to be more effective.
-        </p>
-        <p className="mt-3 text-ink-soft leading-relaxed">
+        <p className="mt-4 text-ink leading-relaxed">
+          I use AI every day, in my life and my work, and I&apos;ve built workflows for working side by side with it.
           I&apos;m always trying out new AI tools and keeping the ones that earn a place in my workflow.
         </p>
       </section>
 
       {posts.length > 0 ? (
-        <section aria-labelledby="writing-heading" className="mt-14 sm:mt-16">
-          <SectionHeading id="writing-heading" title="Writing" />
-          <PostList posts={posts.slice(0, HOME_POST_COUNT)} className="mt-5" />
-          {posts.length > HOME_POST_COUNT ? (
-            <p className="mt-6">
-              <Link href="/blog" className={TEXT_LINK} tabIndex={0}>
-                All posts
-              </Link>
-            </p>
-          ) : null}
+        <section aria-labelledby="writing-heading" className="mt-12">
+          <h2 id="writing-heading" className="sr-only">
+            Writing
+          </h2>
+          <ul>
+            {posts.slice(0, HOME_POST_COUNT).map((post) => (
+              <LeaderRow key={post.slug} aside={<time dateTime={post.date}>{formatPostDate(post.date)}</time>}>
+                <Link href={`/blog/${post.slug}`} className={TEXT_LINK} tabIndex={0}>
+                  {post.title}
+                </Link>
+              </LeaderRow>
+            ))}
+          </ul>
+          <p className="mt-2">
+            <Link href="/blog" className={MORE_LINK} tabIndex={0}>
+              All posts →
+            </Link>
+          </p>
         </section>
       ) : null}
 
-      <section aria-labelledby="more-heading" className="mt-14 sm:mt-16">
-        <SectionHeading id="more-heading" title="More on this site" />
-        <ul className="mt-3 space-y-2">
-          {exploreLinks.map(({ href, title, blurb }) => (
-            <li key={href} className="text-ink-soft leading-relaxed">
-              <Link href={href} className={`font-semibold ${TEXT_LINK}`} tabIndex={0}>
-                {title}
-              </Link>
-              {" "}
-              — {blurb}
-            </li>
+      <section aria-labelledby="work-heading" className="mt-12">
+        <h2 id="work-heading" className="sr-only">
+          Work
+        </h2>
+        <ul>
+          {workExperiences.map((job) => (
+            <LeaderRow key={job.company} detail={shortCompany(job.company)} aside={formatYearSpan(job.duration)}>
+              <span className="text-ink">{job.role}</span>
+            </LeaderRow>
           ))}
         </ul>
+        <p className="mt-2">
+          <Link href="/experience" className={MORE_LINK} tabIndex={0}>
+            Full experience →
+          </Link>
+        </p>
+      </section>
+
+      <section aria-labelledby="projects-heading" className="mt-12">
+        <h2 id="projects-heading" className="sr-only">
+          Projects
+        </h2>
+        <ul>
+          {projects.map((project) => {
+            const link = primaryLink(project)
+
+            return (
+              <LeaderRow
+                key={project.title}
+                detail={project.tagline}
+                aside={link ? <span aria-hidden="true">↗</span> : null}
+              >
+                {link ? (
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={TEXT_LINK}
+                    aria-label={`${project.title} (opens in a new tab)`}
+                    tabIndex={0}
+                    {...trackClick("project-click", { project: project.title, link: link.kind })}
+                  >
+                    {project.title}
+                  </a>
+                ) : (
+                  <span className="text-ink">{project.title}</span>
+                )}
+              </LeaderRow>
+            )
+          })}
+        </ul>
+        <p className="mt-2">
+          <Link href="/projects" className={MORE_LINK} tabIndex={0}>
+            All projects →
+          </Link>
+        </p>
       </section>
     </SiteFrame>
   )

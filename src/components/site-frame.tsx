@@ -5,13 +5,15 @@ import { getAllPosts } from "@/lib/posts"
 
 interface SiteFrameProps {
   children: ReactNode
+  // The home page is its own index, so it leaves the header out
+  showNav?: boolean
 }
 
-// Shared chrome for every page: one narrow reading column with the header on top and contact at the foot.
-export const SiteFrame = ({ children }: SiteFrameProps): ReactElement => (
-  <div className="mx-auto flex min-h-screen max-w-2xl flex-col px-5 sm:px-6 sm:text-[1.0625rem]">
-    <SiteNav hasPosts={getAllPosts().length > 0} />
-    <main className="flex-1 py-10 sm:py-14">{children}</main>
+// Shared chrome for every page: one narrow reading column, the header on top and contact links at the foot.
+export const SiteFrame = ({ children, showNav = true }: SiteFrameProps): ReactElement => (
+  <div className="mx-auto flex min-h-screen max-w-xl flex-col px-6">
+    {showNav ? <SiteNav hasPosts={getAllPosts().length > 0} /> : null}
+    <main className={`flex-1 ${showNav ? "py-10 sm:py-14" : "pt-16 pb-6 sm:pt-24"}`}>{children}</main>
     <ContactSection />
   </div>
 )

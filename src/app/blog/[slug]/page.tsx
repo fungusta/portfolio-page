@@ -40,7 +40,7 @@ const PostPage = async ({ params }: PostPageProps): Promise<ReactElement> => {
     <SiteFrame>
       <article>
         <header>
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-ink">{post.title}</h1>
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">{post.title}</h1>
           <p className="mt-3 font-sans text-sm text-ink-faint">
             <time dateTime={post.date}>{formatPostDate(post.date)}</time>
             {post.draft ? " · Draft" : null}

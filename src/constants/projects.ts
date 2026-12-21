@@ -2,6 +2,8 @@ export type StackItem = { name: string; icon: string; link: string }
 
 export type Project = {
   title: string
+  // One line for the home page index
+  tagline: string
   summary: string
   // Highlight shown in an inset box under the summary
   note?: string
@@ -18,6 +20,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     title: "PayMeLah",
+    tagline: "Bill splitting with receipt scanning, on iOS and web",
     summary: "A React Native and FastAPI group bill-splitting app for receipt scanning, shared expense tracking, and automated settlements.",
     note:
       "My friends David and Jared kept complaining about having to pay for Bill Bear, so I built a free alternative where the only one who pays is me, in server bills. Its OCR and AI receipt-parsing pipeline reduces manual input time by over 70%, while itemised and shared-item splitting keeps every group settlement clear.",
@@ -33,6 +36,7 @@ export const projects: Project[] = [
   },
   {
     title: "Cat Type",
+    tagline: "A tiny cat that follows your cursor and types along",
     summary: "A Python desktop companion for Windows, macOS, and Linux that puts a tiny animated cat beside your cursor and taps along while you type.",
     note:
       "My own take on Bongo Cat: instead of staying put in a corner, this cat follows you around the screen and pops up right beside wherever you're typing. It comes in six coats I designed myself, and the more you type, the more outfits it unlocks.",
@@ -48,6 +52,7 @@ export const projects: Project[] = [
   },
   {
     title: "HomeCooked",
+    tagline: "Turns any recipe page or Instagram post into a clean recipe",
     summary: "A React and Next.js app for recipe management, web scraping, and AI-assisted recipe creation.",
     note:
       "OpenAI APIs turn web pages and Instagram content into clean, structured recipes in under 30 seconds.",
@@ -62,6 +67,7 @@ export const projects: Project[] = [
   },
   {
     title: "RainOracle",
+    tagline: "Rain forecasts for exactly where you are",
     summary: "Minimalist weather app for fast, location-specific rain forecasts.",
     preview: "images/projects/rainoracle.jpg",
     liveLink: "https://rain-oracle-nu.vercel.app/",
@@ -73,6 +79,7 @@ export const projects: Project[] = [
   },
   {
     title: "FABook",
+    tagline: "Address book for financial advisors",
     summary: "Digital address book for financial advisors.",
     preview: "images/projects/fabook.jpg",
     codeLink: "https://github.com/fungusta/FABook",
@@ -80,6 +87,7 @@ export const projects: Project[] = [
   },
   {
     title: "Stiks The Game",
+    tagline: "2D hack-and-slash platformer",
     summary: "2D hack-and-slash platformer.",
     preview: "images/projects/stiks.jpg",
     codeLink: "https://github.com/fungusta/StiksTheGame",

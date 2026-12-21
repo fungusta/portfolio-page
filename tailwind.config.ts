@@ -60,14 +60,14 @@ const config: Config = {
         sans: ["var(--font-nunito-sans)", "Arial", "sans-serif"],
         serif: ["var(--font-source-serif)", "Georgia", "serif"],
       },
-      // Blog post body (`prose`), in the site's ink palette with indigo links
+      // Blog post body (`prose`), in the site's ink palette
       typography: {
         DEFAULT: {
           css: {
             "--tw-prose-body": "#55535F",
             "--tw-prose-headings": "#1C1B22",
             "--tw-prose-lead": "#55535F",
-            "--tw-prose-links": "#201A72",
+            "--tw-prose-links": "#1C1B22",
             "--tw-prose-bold": "#1C1B22",
             "--tw-prose-counters": "#6E6B78",
             "--tw-prose-bullets": "#6E6B78",
@@ -83,9 +83,9 @@ const config: Config = {
             fontSize: "inherit",
             a: {
               fontWeight: "inherit",
-              textDecorationColor: "rgb(32 26 114 / 0.3)",
+              textDecorationColor: "rgb(28 27 34 / 0.25)",
               textUnderlineOffset: "4px",
-              "&:hover": { textDecorationColor: "#201A72" },
+              "&:hover": { textDecorationColor: "#1C1B22" },
             },
             "h2, h3, h4": { letterSpacing: "-0.01em" },
             // Inline code as a soft chip, without the default backtick quotes
@@ -105,19 +105,6 @@ const config: Config = {
             img: { borderRadius: "0.5rem" },
           },
         },
-      },
-      keyframes: {
-        // Rotating hero word: the old word slides up and out as the new one slides up into place
-        "word-in": {
-          from: { opacity: "0", transform: "translateY(0.6em)" },
-        },
-        "word-out": {
-          to: { opacity: "0", transform: "translateY(-0.6em)" },
-        },
-      },
-      animation: {
-        "word-in": "word-in 500ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards",
-        "word-out": "word-out 400ms ease-in forwards",
       },
     },
   },

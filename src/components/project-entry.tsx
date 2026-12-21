@@ -28,7 +28,7 @@ export const ProjectEntry = ({ project }: ProjectEntryProps): ReactElement => {
         />
       </div>
 
-      <h2 className="mt-5 text-xl sm:text-2xl font-bold tracking-tight text-ink">{project.title}</h2>
+      <h2 className="mt-5 text-lg sm:text-xl font-semibold tracking-tight text-ink">{project.title}</h2>
       <p className="mt-2 text-ink-soft leading-relaxed">{project.summary}</p>
       {project.note ? <p className="mt-3 text-ink-soft leading-relaxed">{project.note}</p> : null}
 

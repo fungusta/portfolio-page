@@ -13,14 +13,14 @@ const RoleEntry = ({ job }: { job: WorkExperience }): ReactElement => (
       </span>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-          <h2 className="text-lg sm:text-xl font-bold tracking-tight text-ink">{job.role}</h2>
+          <h2 className="text-lg font-semibold tracking-tight text-ink">{job.role}</h2>
           <p className="font-sans text-sm text-ink-faint">{job.duration}</p>
         </div>
         <a
           href={job.link}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-sm text-ink-soft underline-offset-4 hover:text-secondary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/40"
+          className="rounded-sm text-ink-soft underline-offset-4 hover:text-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/30"
           aria-label={`${job.company} (opens in a new tab)`}
           tabIndex={0}
           {...trackClick("company-click", { company: job.company })}

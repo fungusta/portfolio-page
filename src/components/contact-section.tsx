@@ -1,29 +1,25 @@
-import type { ReactElement } from "react"
+import { Fragment, type ReactElement } from "react"
 import { trackClick } from "@/constants/analytics"
 import { TEXT_LINK } from "@/constants/styles"
 
 const contactLinks = [
+  { href: "mailto:peterjosephfung@gmail.com", label: "Email", channel: "email" },
   { href: "https://linkedin.com/in/peterjosephfung", label: "LinkedIn", channel: "linkedin" },
   { href: "https://github.com/fungusta", label: "GitHub", channel: "github" },
-  { href: "mailto:peterjosephfung@gmail.com", label: "Email", channel: "email" },
 ]
 
-// Closes every page so a visitor can reach out wherever they stop reading.
+// Closes every page with one line of ways to reach out, so a visitor can get in touch wherever they stop reading.
 export const ContactSection = (): ReactElement => (
-  <footer aria-labelledby="contact-heading" className="border-t border-ink/10 py-10 sm:py-12">
-    <h2 id="contact-heading" className="text-lg font-bold text-ink">
-      Let&apos;s connect
-    </h2>
-    <p className="mt-2 text-ink-soft leading-relaxed">
+  <footer aria-label="Contact" className="py-12 sm:py-16">
+    <p className="text-ink-faint leading-relaxed">
       If you&apos;d like to chat about a role, a project, or just say hi, I&apos;d love to hear from you.
     </p>
-
-    <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+    <p className="mt-2">
       {contactLinks.map(({ href, label, channel }) => {
         const isExternal = href.startsWith("http")
 
         return (
-          <li key={channel}>
+          <Fragment key={channel}>
             <a
               href={href}
               target={isExternal ? "_blank" : undefined}
@@ -35,21 +31,22 @@ export const ContactSection = (): ReactElement => (
             >
               {label}
             </a>
-          </li>
+            <span className="text-ink-faint" aria-hidden="true">
+              {" · "}
+            </span>
+          </Fragment>
         )
       })}
-      <li>
-        <a
-          href="/PeterJosephFungYuRen_Resume.pdf"
-          download
-          className={TEXT_LINK}
-          aria-label="Download resume"
-          tabIndex={0}
-          {...trackClick("resume-download", { location: "contact" })}
-        >
-          Resume
-        </a>
-      </li>
-    </ul>
+      <a
+        href="/PeterJosephFungYuRen_Resume.pdf"
+        download
+        className={TEXT_LINK}
+        aria-label="Download resume"
+        tabIndex={0}
+        {...trackClick("resume-download", { location: "contact" })}
+      >
+        Resume
+      </a>
+    </p>
   </footer>
 )

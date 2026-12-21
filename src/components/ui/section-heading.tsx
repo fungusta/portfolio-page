@@ -18,14 +18,14 @@ export const SectionHeading = ({
   className = "",
 }: SectionHeadingProps): ReactElement => {
   const Heading = isPageTitle ? "h1" : "h2"
-  const size = isPageTitle ? "text-3xl sm:text-4xl" : "text-xl sm:text-2xl"
+  const size = isPageTitle ? "text-2xl sm:text-3xl" : "text-lg sm:text-xl"
 
   return (
     <div className={className}>
-      <Heading id={id} className={`${size} font-bold tracking-tight text-ink`}>
+      <Heading id={id} className={`${size} font-semibold tracking-tight text-ink`}>
         {title}
       </Heading>
-      {description ? <p className="mt-2 text-lg text-ink-soft leading-relaxed">{description}</p> : null}
+      {description ? <p className="mt-2 text-ink-faint leading-relaxed">{description}</p> : null}
     </div>
   )
 }

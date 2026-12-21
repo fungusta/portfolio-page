@@ -16,7 +16,7 @@ interface SiteNavProps {
   hasPosts: boolean
 }
 
-const FOCUS_RING = 'rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/40'
+const FOCUS_RING = 'rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/30'
 
 // Plain header shared by every page: name on the left, page links on the right (below it on narrow phones).
 export const SiteNav = ({ hasPosts }: SiteNavProps): ReactElement => {
@@ -26,7 +26,7 @@ export const SiteNav = ({ hasPosts }: SiteNavProps): ReactElement => {
     <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-6 sm:pt-10 font-sans">
       <Link
         href="/"
-        className={`whitespace-nowrap font-bold text-ink transition-colors hover:text-secondary ${FOCUS_RING}`}
+        className={`whitespace-nowrap font-semibold text-ink transition-colors hover:text-ink-soft ${FOCUS_RING}`}
         aria-label="Peter Fung, home"
         aria-current={pathname === '/' ? 'page' : undefined}
         tabIndex={0}
@@ -35,7 +35,7 @@ export const SiteNav = ({ hasPosts }: SiteNavProps): ReactElement => {
       </Link>
 
       <nav aria-label="Main">
-        <ul className="flex items-center gap-4 whitespace-nowrap sm:gap-6 text-sm sm:text-base">
+        <ul className="flex items-center gap-4 whitespace-nowrap sm:gap-5 text-sm">
           {pageLinks.map(({ href, label }) => {
             if (href === '/blog' && !hasPosts) return null
             const isCurrent = pathname === href || pathname.startsWith(`${href}/`)
