@@ -11,11 +11,20 @@ interface LeaderRowProps {
   aside: ReactNode
   // A sentence or two under the row, shown only in the long version of the page
   longNote?: ReactNode
+  // Leave the whole row out of the short version of the page
+  isLongOnly?: boolean
 }
 
 // One index row: text on the left, a dotted leader, and a small grey value on the right.
-export const LeaderRow = ({ children, detail, detailClassName = "", aside, longNote }: LeaderRowProps): ReactElement => (
-  <li className="py-1">
+export const LeaderRow = ({
+  children,
+  detail,
+  detailClassName = "",
+  aside,
+  longNote,
+  isLongOnly = false,
+}: LeaderRowProps): ReactElement => (
+  <li className={`py-1 ${isLongOnly ? LONG_ONLY : ""}`}>
     <div className="flex items-baseline gap-2">
       <span className="min-w-0">
         {children}

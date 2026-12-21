@@ -16,6 +16,10 @@ const shortCompany = (company: string): string => company.match(/\(([^)]+)\)$/)?
 // How many recent posts the home page lists before linking to the rest
 const HOME_POST_COUNT = 5
 
+// The short version of the page lists only these; Yap lists everything
+const SHORT_COMPANIES = new Set(["GovTech Singapore", "NCS"])
+const SHORT_PROJECTS = new Set(["PayMeLah", "Cat Type"])
+
 // The link a project's name opens: the live app if there is one, else the App Store, else the code
 const primaryLink = (project: Project): { href: string; kind: string } | null => {
   if (project.liveLink) return { href: project.liveLink, kind: "live" }
@@ -26,7 +30,8 @@ const primaryLink = (project: Project): { href: string; kind: string } | null =>
 
 // The home page is the whole site at a glance: intro, then one-line indexes of writing, work and projects,
 // each linking on to its full page. The lists carry no visible titles; their headings are for screen readers.
-// A Short / Long toggle switches between a brief page and one with the fuller bio and a line of detail per row.
+// A Short / Yap toggle switches between a brief page (current roles and top projects only) and one with the
+// fuller bio, every role and project, and a line of detail per row.
 const HomePage = (): ReactElement => {
   const posts = getAllPosts()
 
@@ -101,6 +106,7 @@ const HomePage = (): ReactElement => {
                 detail={shortCompany(job.company)}
                 aside={formatYearSpan(job.duration)}
                 longNote={job.description}
+                isLongOnly={!SHORT_COMPANIES.has(job.company)}
               >
                 <span className="text-ink">{job.role}</span>
               </LeaderRow>
@@ -128,6 +134,7 @@ const HomePage = (): ReactElement => {
                   detailClassName={SHORT_ONLY}
                   aside={link ? <span aria-hidden="true">↗</span> : null}
                   longNote={project.summary}
+                  isLongOnly={!SHORT_PROJECTS.has(project.title)}
                 >
                   {link ? (
                     <a
