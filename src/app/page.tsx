@@ -47,24 +47,39 @@ const HomePage = (): ReactElement => {
             <LengthToggle />
           </div>
           <p className="mt-6 text-ink leading-relaxed">
-            Software engineer on the Singpass team at GovTech. Before that I built AI agents at NCS. I love to build
-            fun and interesting apps, and I care about making software easier to use, understand and enjoy.
+            Hi, I&apos;m Peter Fung, a software engineer on the Singpass team at GovTech.
           </p>
-          <p className={`mt-4 text-ink leading-relaxed ${SHORT_ONLY}`}>
-            I use AI every day, in my life and my work, and I&apos;ve built workflows for working side by side with it.
-            I&apos;m always trying out new AI tools and keeping the ones that earn a place in my workflow.
+          <p className="mt-4 text-ink leading-relaxed">
+            I want to build applications that solve pain points in people&apos;s lives, and that is why I am trying to
+            experience more of life, so I can understand what can be improved.
+          </p>
+          <p className="mt-4 text-ink leading-relaxed">
+            This page is where I will write my thoughts about software, or life in general.
           </p>
           <div className={LONG_ONLY}>
             <p className="mt-4 text-ink leading-relaxed">
-              <span className="font-semibold">Software engineering.</span> Experienced in production-level
-              applications, implementing platforms, features and AI agent integrations. Focusing on end-to-end
-              implementations, from requirements to production deployment.
+              Still learning how to write engaging posts, so this is where I will train that. We don&apos;t want AI to
+              take over everything yet.
             </p>
             <p className="mt-4 text-ink leading-relaxed">
-              <span className="font-semibold">AI native.</span> I use AI in my daily life, from handling my life and
-              tasks to my work. I have developed workflows to better communicate with AI and work side by side with it
-              to be more effective. I&apos;m always trying out new AI tools and keeping the ones that earn a place in my
-              workflow.
+              I was born in Toronto, Canada, as the youngest of 5 children, but I have lived in Singapore for most of
+              my life. I would say that I have been very fortunate to have grown up with people around me who care
+              deeply for me, and in an environment that encouraged me to grow into the person I am today.
+            </p>
+            <p className="mt-4 text-ink leading-relaxed">
+              In my earlier years, I grew up in the ACS bubble, with that narrow view where you only see the world
+              from your privilege. But as I grew up and was exposed to different world views, I learnt that the world
+              itself is quite a sad place, and I want to do what I can to make it better.
+            </p>
+            <p className="mt-4 text-ink leading-relaxed">
+              University was the place that changed me the most. It challenged who I thought I was and who I wanted
+              to become. I always saw myself as academically inclined, but the bell curve told me otherwise. So
+              nowadays I try to be more all-rounded: yes, being technical is important, but my communication has to
+              be top tier too, and I still carry that with me today.
+            </p>
+            <p className="mt-4 text-ink leading-relaxed">
+              Now I am working to make a meaningful impact on people&apos;s lives, at Singpass and with my side
+              projects. I really hope that can be the case for both, so that I can make my mark on this world.
             </p>
           </div>
         </section>
