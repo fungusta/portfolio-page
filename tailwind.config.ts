@@ -1,16 +1,5 @@
 import type { Config } from "tailwindcss";
 
-// Soft-UI shadows, lit from a fixed top-left light. Kept shallow so surfaces read as quiet, not 3D.
-const neuShadow = (distance: number, blur: number, inset = false) => {
-  const prefix = inset ? "inset " : "";
-  return [
-    `${prefix}${distance}px ${distance}px ${blur}px rgb(var(--neu-dark) / 0.45)`,
-    `${prefix}-${distance}px -${distance}px ${blur}px rgb(var(--neu-light) / 0.9)`,
-  ].join(", ");
-};
-
-const neuTransition = "box-shadow 150ms ease-out";
-
 const config: Config = {
   darkMode: ["class"],
   content: [
@@ -43,9 +32,11 @@ const config: Config = {
           DEFAULT: "#201A72",
           foreground: "#FFFFFF",
         },
-        // Body copy that passes WCAG AA on the lavender surface
+        // Text: headings, body copy and meta (dates, stacks). All pass WCAG AA on the background.
         ink: {
-          soft: "#574C8F",
+          DEFAULT: "#1C1B22",
+          soft: "#55535F",
+          faint: "#6E6B78",
         },
         muted: {
           DEFAULT: "hsl(var(--muted))",
@@ -63,11 +54,6 @@ const config: Config = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-      },
-      borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
       },
       fontFamily: {
         sans: ["var(--font-nunito-sans)"],
@@ -87,62 +73,7 @@ const config: Config = {
       },
     },
   },
-  plugins: [
-    function ({ addComponents, theme }: {
-      addComponents: any;
-      theme: (path: string) => any
-    }) {
-      addComponents({
-        // Raised Neumorphic Container
-        ".container-neumorphic-outset": {
-          padding: theme("spacing.8"),
-          backgroundColor: theme("colors.background"),
-          borderRadius: theme("borderRadius.xl"),
-          boxShadow: neuShadow(5, 12),
-          transition: neuTransition,
-        },
-
-        // Inset (Sunken) Neumorphic Container
-        ".container-neumorphic-inset": {
-          padding: theme("spacing.8"),
-          backgroundColor: theme("colors.background"),
-          borderRadius: theme("borderRadius.xl"),
-          boxShadow: neuShadow(4, 8, true),
-        },
-
-        // Sunken well, for framing photos and screenshots
-        ".neu-well": {
-          backgroundColor: theme("colors.background"),
-          boxShadow: neuShadow(4, 8, true),
-        },
-
-        // Small raised button / chip surface with a light rim for affordance
-        ".neu-button": {
-          backgroundColor: theme("colors.background"),
-          border: "1px solid rgb(255 255 255 / 0.65)",
-          boxShadow: neuShadow(3, 8),
-          transition: neuTransition,
-        },
-
-        ".neu-chip": {
-          backgroundColor: theme("colors.background"),
-          boxShadow: neuShadow(2, 5),
-          transition: neuTransition,
-        },
-
-        // Held-down state, e.g. the current page in the nav
-        ".neu-pressed": {
-          backgroundColor: theme("colors.background"),
-          boxShadow: neuShadow(2, 5, true),
-        },
-
-        // Press-in: any raised surface sinks into the page while held
-        ".neu-pressable:active": {
-          boxShadow: neuShadow(2, 5, true),
-        },
-      });
-    },
-  ],
+  plugins: [],
 };
 
 export default config;

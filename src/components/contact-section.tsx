@@ -1,52 +1,55 @@
 import type { ReactElement } from "react"
-import { Download, Github, Linkedin, Mail } from "lucide-react"
-import { SectionHeading } from "@/components/ui/section-heading"
 import { trackClick } from "@/constants/analytics"
+import { TEXT_LINK } from "@/constants/styles"
 
 const contactLinks = [
-  { href: "https://linkedin.com/in/peterjosephfung", label: "LinkedIn Profile", channel: "linkedin", icon: Linkedin },
-  { href: "https://github.com/fungusta", label: "GitHub Profile", channel: "github", icon: Github },
-  { href: "mailto:peterjosephfung@gmail.com", label: "Email Me", channel: "email", icon: Mail },
+  { href: "https://linkedin.com/in/peterjosephfung", label: "LinkedIn", channel: "linkedin" },
+  { href: "https://github.com/fungusta", label: "GitHub", channel: "github" },
+  { href: "mailto:peterjosephfung@gmail.com", label: "Email", channel: "email" },
 ]
 
 // Closes every page so a visitor can reach out wherever they stop reading.
 export const ContactSection = (): ReactElement => (
-  <section aria-label="Contact" className="px-4 sm:px-12 md:px-24 lg:px-36 xl:px-48 py-24 sm:py-32 text-center">
-    <div className="mx-auto max-w-2xl">
-      <SectionHeading
-        title="Let's Connect"
-        description="If you'd like to chat about a role, a project, or just say hi, I'd love to hear from you."
-        centered
-      />
+  <footer aria-labelledby="contact-heading" className="border-t border-ink/10 py-10 sm:py-12">
+    <h2 id="contact-heading" className="text-lg font-bold text-ink">
+      Let&apos;s connect
+    </h2>
+    <p className="mt-2 text-ink-soft leading-relaxed">
+      If you&apos;d like to chat about a role, a project, or just say hi, I&apos;d love to hear from you.
+    </p>
 
-      <div className="mt-10 flex items-center justify-center gap-5 sm:gap-7">
-        {contactLinks.map(({ href, label, channel, icon: Icon }) => (
-          <a
-            key={label}
-            href={href}
-            target={href.startsWith("http") ? "_blank" : undefined}
-            rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-            className={`neu-button neu-pressable flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-full text-secondary transition-colors hover:text-primary`}
-            aria-label={label}
-            tabIndex={0}
-            {...trackClick("contact-click", { channel })}
-          >
-            <Icon size={24} />
-          </a>
-        ))}
-      </div>
+    <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+      {contactLinks.map(({ href, label, channel }) => {
+        const isExternal = href.startsWith("http")
 
-      <a
-        href="/PeterJosephFungYuRen_Resume.pdf"
-        download
-        className={`neu-button neu-pressable mt-10 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm sm:text-base font-bold text-secondary`}
-        aria-label="Download resume"
-        tabIndex={0}
-        {...trackClick("resume-download", { location: "contact" })}
-      >
-        Download Resume
-        <Download size={18} />
-      </a>
-    </div>
-  </section>
+        return (
+          <li key={channel}>
+            <a
+              href={href}
+              target={isExternal ? "_blank" : undefined}
+              rel={isExternal ? "noopener noreferrer" : undefined}
+              className={TEXT_LINK}
+              aria-label={isExternal ? `${label} (opens in a new tab)` : `${label} Peter`}
+              tabIndex={0}
+              {...trackClick("contact-click", { channel })}
+            >
+              {label}
+            </a>
+          </li>
+        )
+      })}
+      <li>
+        <a
+          href="/PeterJosephFungYuRen_Resume.pdf"
+          download
+          className={TEXT_LINK}
+          aria-label="Download resume"
+          tabIndex={0}
+          {...trackClick("resume-download", { location: "contact" })}
+        >
+          Resume
+        </a>
+      </li>
+    </ul>
+  </footer>
 )

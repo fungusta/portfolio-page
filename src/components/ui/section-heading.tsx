@@ -3,32 +3,29 @@ import type { ReactElement } from "react"
 interface SectionHeadingProps {
   title: string
   description?: string
-  centered?: boolean
   // Each page's first heading is its h1
   isPageTitle?: boolean
+  id?: string
   className?: string
 }
 
-// Section title with optional lede.
+// Page title (h1) or section title (h2), with an optional lede.
 export const SectionHeading = ({
   title,
   description,
-  centered = false,
   isPageTitle = false,
+  id,
   className = "",
 }: SectionHeadingProps): ReactElement => {
   const Heading = isPageTitle ? "h1" : "h2"
+  const size = isPageTitle ? "text-3xl sm:text-4xl" : "text-xl sm:text-2xl"
 
   return (
-    <div className={`max-w-3xl ${centered ? "mx-auto text-center" : ""} ${className}`}>
-      <Heading className={`text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-secondary`}>
+    <div className={className}>
+      <Heading id={id} className={`${size} font-bold tracking-tight text-ink`}>
         {title}
       </Heading>
-      {description ? (
-        <p className={`mt-3 text-base sm:text-lg text-ink-soft leading-relaxed`}>
-          {description}
-        </p>
-      ) : null}
+      {description ? <p className="mt-2 text-lg text-ink-soft leading-relaxed">{description}</p> : null}
     </div>
   )
 }

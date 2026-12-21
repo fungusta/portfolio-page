@@ -6,11 +6,11 @@ interface SiteFrameProps {
   children: ReactNode
 }
 
-// Shared chrome for the portfolio pages: top nav and the contact block.
+// Shared chrome for every page: one narrow reading column with the header on top and contact at the foot.
 export const SiteFrame = ({ children }: SiteFrameProps): ReactElement => (
-  <>
+  <div className="mx-auto flex min-h-screen max-w-2xl flex-col px-5 sm:px-6">
     <SiteNav />
-    <main>{children}</main>
+    <main className="flex-1 py-10 sm:py-14">{children}</main>
     <ContactSection />
-  </>
+  </div>
 )
