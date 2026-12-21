@@ -25,7 +25,6 @@ export const projects: Project[] = [
     note:
       "My friends David and Jared kept complaining about having to pay for Bill Bear, so I built a free alternative where the only one who pays is me, in server bills. Its OCR and AI receipt-parsing pipeline reduces manual input time by over 70%, while itemised and shared-item splitting keeps every group settlement clear.",
     preview: "images/projects/paymelah.jpg",
-    liveLink: "https://paymelah-app.vercel.app/",
     appStoreLink: "https://apps.apple.com/sg/app/paymelah/id6761058776",
     stack: [
       { name: "FastAPI", icon: "images/tech-logos/fastapi.svg", link: "https://fastapi.tiangolo.com/" },
