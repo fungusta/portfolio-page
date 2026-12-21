@@ -24,7 +24,7 @@ export const projects: Project[] = [
     slug: "paymelah",
     title: "PayMeLah",
     tagline: "Bill splitting with receipt scanning, on iOS",
-    summary: "A React Native and FastAPI group bill-splitting app for receipt scanning, shared expense tracking, and automated settlements.",
+    summary: "A group bill-splitting app for receipt scanning, shared expense tracking, and automated settlements.",
     note:
       "My friends David and Jared kept complaining about having to pay for Bill Bear, so I built a free alternative where the only one who pays is me, in server bills. Its OCR and AI receipt-parsing pipeline reduces manual input time by over 70%, while itemised and shared-item splitting keeps every group settlement clear.",
     preview: "images/projects/paymelah.jpg",
@@ -40,7 +40,7 @@ export const projects: Project[] = [
     slug: "cat-type",
     title: "Cat Type",
     tagline: "A tiny cat that follows your cursor and types along",
-    summary: "A Python desktop companion for Windows, macOS, and Linux that puts a tiny animated cat beside your cursor and taps along while you type.",
+    summary: "A desktop companion for Windows, macOS, and Linux that puts a tiny animated cat beside your cursor and taps along while you type.",
     note:
       "My own take on Bongo Cat: instead of staying put in a corner, this cat follows you around the screen and pops up right beside wherever you're typing. It comes in six coats I designed myself, and the more you type, the more outfits it unlocks.",
     preview: "images/projects/cattype.jpg",
@@ -57,9 +57,9 @@ export const projects: Project[] = [
     slug: "homecooked",
     title: "HomeCooked",
     tagline: "Turns any recipe page or Instagram post into a clean recipe",
-    summary: "A React and Next.js app for recipe management, web scraping, and AI-assisted recipe creation.",
+    summary: "An app for recipe management, web scraping, and AI-assisted recipe creation.",
     note:
-      "OpenAI APIs turn web pages and Instagram content into clean, structured recipes in under 30 seconds.",
+      "AI turns web pages and Instagram content into clean, structured recipes in under 30 seconds.",
     preview: "images/projects/homecooked.jpg",
     codeLink: "https://github.com/fungusta/RecipeApp",
     stack: [
