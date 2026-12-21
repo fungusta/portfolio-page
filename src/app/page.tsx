@@ -1,4 +1,5 @@
 import type { ReactElement } from "react"
+import Image from "next/image"
 import Link from "next/link"
 import { LengthToggle, LengthView } from "@/components/length-view"
 import { SiteFrame } from "@/components/site-frame"
@@ -39,10 +40,20 @@ const HomePage = (): ReactElement => {
     <SiteFrame showNav={false}>
       <LengthView>
         <section aria-label="Introduction">
-          <div className="flex items-baseline justify-between gap-4">
-            <div>
-              <h1 className="text-xl font-semibold tracking-tight text-ink">Peter Fung</h1>
-              <p className="text-ink-faint">Software Engineer, Singapore</p>
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <Image
+                src="/images/headshot-avatar.jpg"
+                alt="Peter Fung"
+                width={56}
+                height={56}
+                priority
+                className="size-14 shrink-0 rounded-full"
+              />
+              <div>
+                <h1 className="text-xl font-semibold tracking-tight text-ink">Peter Fung</h1>
+                <p className="text-ink-faint">Software Engineer, Singapore</p>
+              </div>
             </div>
             <LengthToggle />
           </div>
