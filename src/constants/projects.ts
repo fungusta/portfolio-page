@@ -9,6 +9,8 @@ export type Project = {
   summary: string
   // Highlight shown in an inset box under the summary
   note?: string
+  // Peter's own story behind the project, in his words; shown after the note on the project's page
+  reflection?: string
   status?: string
   // 16:10 screenshot (1280x800) shown at the top of the card
   preview: string
@@ -24,9 +26,12 @@ export const projects: Project[] = [
     slug: "paymelah",
     title: "PayMeLah",
     tagline: "Bill splitting with receipt scanning, on iOS",
-    summary: "A group bill-splitting app for receipt scanning, shared expense tracking, and automated settlements.",
+    summary:
+      "A group bill-splitting app for receipt scanning, shared expense tracking, and automated settlements, whether it's one dinner or a whole trip.",
     note:
-      "My friends David and Jared kept complaining about having to pay for Bill Bear, so I built a free alternative where the only one who pays is me, in server bills. Its OCR and AI receipt-parsing pipeline reduces manual input time by over 70%, while itemised and shared-item splitting keeps every group settlement clear.",
+      "Its OCR and AI receipt-parsing pipeline reduces manual input time by over 70%, while itemised and shared-item splitting keeps every group settlement clear.",
+    reflection:
+      "My friends David and Jared kept complaining about having to pay for Bill Bear, so I built a free alternative where the only one who pays is me, in server bills.",
     preview: "images/projects/paymelah.jpg",
     appStoreLink: "https://apps.apple.com/sg/app/paymelah/id6761058776",
     stack: [
@@ -41,8 +46,8 @@ export const projects: Project[] = [
     title: "Cat Type",
     tagline: "A tiny cat that follows your cursor and types along",
     summary: "A desktop companion for Windows, macOS, and Linux that puts a tiny animated cat beside your cursor and taps along while you type.",
-    note:
-      "My own take on Bongo Cat: instead of staying put in a corner, this cat follows you around the screen and pops up right beside wherever you're typing. It comes in six coats I designed myself, and the more you type, the more outfits it unlocks.",
+    reflection:
+      "It's quite simple why I wanted to create this. My girlfriend had a similar application on her Grab computer, which showed a Bongo Cat in a Grab outfit. I really liked it and wanted to recreate it, but with my own cats and with my own style and outfits. So that's what I did, and I hope that it brings people joy.",
     preview: "images/projects/cattype.jpg",
     liveLink: "https://fungusta.github.io/cat-type/",
     codeLink: "https://github.com/fungusta/cat-type",

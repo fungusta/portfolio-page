@@ -32,7 +32,7 @@ export const ProjectEntry = ({ project }: ProjectEntryProps): ReactElement => {
       <h1 className="mt-6 font-semibold text-ink">{project.title}</h1>
       <p className="mt-2 text-ink-soft leading-relaxed">{project.summary}</p>
       {project.note ? <p className="mt-3 text-ink-soft leading-relaxed">{project.note}</p> : null}
-
+      {project.reflection ? <p className="mt-3 text-ink-soft leading-relaxed">{project.reflection}</p> : null}
 
       {links.length > 0 ? (
         <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
