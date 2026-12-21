@@ -37,7 +37,7 @@ const HomePage = (): ReactElement => {
   const posts = getAllPosts()
 
   return (
-    <SiteFrame showNav={false}>
+    <SiteFrame isHome>
       <LengthView>
         <section aria-label="Introduction">
           <div className="flex items-center justify-between gap-4">

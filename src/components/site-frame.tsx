@@ -1,19 +1,18 @@
 import type { ReactElement, ReactNode } from "react"
 import { ContactSection } from "@/components/contact-section"
-import { SiteNav } from "@/components/site-nav"
-import { getAllPosts } from "@/lib/posts"
+import { HomeLink } from "@/components/home-link"
 
 interface SiteFrameProps {
   children: ReactNode
-  // The home page is its own index, so it leaves the header out
-  showNav?: boolean
+  // The home page is the index itself, so it leaves out the link back to it
+  isHome?: boolean
 }
 
-// Shared chrome for every page: one narrow reading column, the header on top and contact links at the foot.
-export const SiteFrame = ({ children, showNav = true }: SiteFrameProps): ReactElement => (
+// Shared chrome for every page: one narrow reading column, a link home on inner pages, contact links at the foot.
+export const SiteFrame = ({ children, isHome = false }: SiteFrameProps): ReactElement => (
   <div className="mx-auto flex min-h-screen max-w-xl flex-col px-6">
-    {showNav ? <SiteNav hasPosts={getAllPosts().length > 0} /> : null}
-    <main className={`flex-1 ${showNav ? "py-10 sm:py-14" : "pt-16 pb-6 sm:pt-24"}`}>{children}</main>
+    {isHome ? null : <HomeLink />}
+    <main className={`flex-1 ${isHome ? "pt-16 pb-6 sm:pt-24" : "pt-8 pb-6"}`}>{children}</main>
     <ContactSection />
   </div>
 )
