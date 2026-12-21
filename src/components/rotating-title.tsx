@@ -8,10 +8,6 @@ interface RotatingTitleProps {
   className?: string
 }
 
-// Embossed lettering lit like the rest of the page (follows --lx / --ly from <CursorLight />)
-const EMBOSS =
-  '[text-shadow:calc(var(--lx)*2px)_calc(var(--ly)*2px)_4px_rgb(var(--neu-dark)/0.6),calc(var(--lx)*-1px)_calc(var(--ly)*-1px)_1px_rgb(var(--neu-light))]'
-
 // Cycles through words: the current one slides up and fades out as the next slides up into place.
 // All words share one grid cell, so the slot is always as wide as the longest word (no layout shift).
 export const RotatingTitle = ({ words, intervalMs = 2800, className = '' }: RotatingTitleProps): ReactElement => {
@@ -46,7 +42,7 @@ export const RotatingTitle = ({ words, intervalMs = 2800, className = '' }: Rota
               : 'invisible'
 
           return (
-            <span key={word} className={`col-start-1 row-start-1 whitespace-nowrap ${EMBOSS} ${motionClass}`}>
+            <span key={word} className={`col-start-1 row-start-1 whitespace-nowrap ${motionClass}`}>
               {word}
             </span>
           )

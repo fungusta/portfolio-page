@@ -22,7 +22,7 @@ const PreviewWell = ({ project }: { project: Project }): ReactElement => (
         alt={`Screenshot of ${project.title}`}
         fill
         sizes="(min-width: 1024px) 50vw, 100vw"
-        className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+        className="object-cover object-top"
       />
     </div>
   </div>
@@ -32,7 +32,7 @@ export const ProjectShowcaseCard = ({ project, className = "" }: ProjectShowcase
   const isLive = Boolean(project.liveLink || project.appStoreLink)
 
   return (
-    <article className={`group flex h-full flex-col container-neumorphic-outset p-5 sm:p-6 ${className}`}>
+    <article className={`flex h-full flex-col container-neumorphic-outset p-5 sm:p-6 ${className}`}>
       <PreviewWell project={project} />
 
       <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-secondary">{project.title}</h3>

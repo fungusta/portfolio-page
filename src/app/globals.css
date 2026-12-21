@@ -8,9 +8,6 @@
   --foreground: #171717;
   --neu-dark: 158 150 196;
   --neu-light: 255 255 255;
-  /* Light direction multipliers, updated by <CursorLight /> */
-  --lx: 1;
-  --ly: 1;
 }
 
 /* @media (prefers-color-scheme: dark) {
@@ -28,61 +25,6 @@ body {
 
 svg {
   shape-rendering: geometricPrecision;
-}
-
-.timeline-droplet { cursor: pointer; }
-
-.timeline-droplet-visual {
-  transition: transform 200ms ease;
-  transform-box: fill-box;   /* bounding box = pin + text only, not the hit rect */
-  transform-origin: 50% 100%; /* bottom-center = pin tip stays fixed */
-}
-.timeline-droplet:hover .timeline-droplet-visual,
-.timeline-droplet:focus .timeline-droplet-visual {
-  transform: scale(1.3);
-}
-
-/* Timeline snake pulse */
-@keyframes snake-pulse {
-  0% {
-    opacity: 0;
-    stroke-dashoffset: 1;
-  }
-  4% {
-    opacity: 1;
-  }
-  68% {
-    opacity: 1;
-    stroke-dashoffset: 0;
-  }
-  72% {
-    opacity: 0;
-    stroke-dashoffset: -0.03;
-  }
-  100% {
-    opacity: 0;
-    stroke-dashoffset: -0.03;
-  }
-}
-
-.timeline-snake-base {
-  opacity: 0.72;
-}
-
-.timeline-snake-glow-hidden {
-  opacity: 0;
-  stroke-dasharray: 0.016 0.984;
-  stroke-dashoffset: 1;
-}
-
-.timeline-snake-glow {
-  opacity: 0;
-  stroke-dasharray: 0.016 0.984;
-  stroke-dashoffset: 1;
-  filter:
-    drop-shadow(0 0 3px rgba(255, 255, 255, 0.98))
-    drop-shadow(0 0 7px rgba(245, 237, 255, 0.9));
-  animation: snake-pulse 3.1s linear infinite;
 }
 
 /* Custom scrollbar for sections */

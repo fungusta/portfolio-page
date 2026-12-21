@@ -144,10 +144,7 @@ export const ExperienceExplorer = (): ReactElement => {
           aria-labelledby={`role-tab-${activeIndex}`}
           className="container-neumorphic-outset rounded-3xl p-7 lg:p-10"
         >
-          {/* Re-keyed per role so the new details fade in on every switch */}
-          <div key={activeJob.company} className="motion-safe:animate-fade-up">
-            <RoleDetails job={activeJob} />
-          </div>
+          <RoleDetails job={activeJob} />
         </div>
       </div>
 
